@@ -6,8 +6,11 @@
 </head>
 <body>
     {% include 'nav/navbar.html' %}
+    {% include 'base/messages.html' with messages=messages %}
+    <main class="max-w-sm mx-auto p-4">
     {% block content %}
     {% endblock content %}
+    </main>
     {% include 'base/js.html' %}
 </body>
 </html>

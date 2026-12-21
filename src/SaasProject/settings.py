@@ -15,9 +15,23 @@ from decouple import config
 from pathlib import Path
 from re import DEBUG
 
+from SaasProject import settings
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Email Configuration
+EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST=config('EMAIL_HOST', default='smtp.gmail.com')
+EMAIL_PORT=config('EMAIL_PORT', default=587, cast=str)
+EMAIL_USE_TLS=config('EMAIL_USE_TLS', default=True, cast=bool)
+EMAIL_USE_SSL=config('EMAIL_USE_SSL', default=False, cast=bool)
+EMAIL_HOST_USER=config('EMAIL_HOST_USER', cast=str, default=None)
+EMAIL_HOST_PASSWORD=config('EMAIL_HOST_PASSWORD', cast=str, default=None)
+
+# 500 error email notification
+ADMINS=[('Ahmad Fahed', 'isthebestps@gmail.com')]
+MANAGERS=ADMINS
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
@@ -52,16 +66,30 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # my-apps
     'commando',
+    'customers',
+    'subscriptions',
     'visits',
+    'profiles',
+    # third-party-apps
+    "allauth_ui",
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.github',
+    "widget_tweaks",
+    "slippers",
+    
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    "allauth.account.middleware.AccountMiddleware",
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -127,6 +155,23 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+# Django Allauth Configuration
+LOGIN_REDIRECT_URL = '/'
+settings.ACCOUNT_LOGIN_METHODS = {'username', 'email'}
+settings.ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+ACCOUNT_EMAIL_SUBJECT_PREFIX = '[SaasProject] '
+AUTHENTICATION_BACKENDS = [
+    'allauth.account.auth_backends.AuthenticationBackend',
+]
+
+SOCIALACCOUNT_PROVIDERS = {
+    'github': {
+        "VERIFIED_EMAIL": True
+    }
+}
+
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.0/topics/i18n/
@@ -155,6 +200,13 @@ STATICFILES_DIRS = [
 
 # output for manage.py collectstatic
 STATIC_ROOT = BASE_DIR / "local-cdn"
+
+STORAGES = {
+    # ...
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field

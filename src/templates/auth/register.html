@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+  <h2 class="text-2xl font-semibold mb-4">Register</h2>
+  <form action="/register/" method="POST">
+    {% csrf_token %}
+    <div class="mb-4">
+      <label class="block mb-1" for="username">Username:</label>
+      <input class="block w-full border border-gray-300 rounded-lg px-3 py-2" type="text" name="username" id="username" required>
+    </div>
+    <div class="mb-4">
+      <label class="block mb-1" for="email">Email:</label>
+      <input class="block w-full border border-gray-300 rounded-lg px-3 py-2" type="email" name="email" id="email" required>
+    </div>
+    <div class="mb-4">
+      <label class="block mb-1" for="password">Password:</label>
+      <input class="block w-full border border-gray-300 rounded-lg px-3 py-2" type="password" name="password" id="password" required>
+    </div>
+    <button type="submit" class="w-full bg-blue-700 text-white rounded-lg px-4 py-2">Register</button>
+  </form>
+{% endblock %}
