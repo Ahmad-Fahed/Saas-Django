@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block head_title %} Your Subscription - {% endblock head_title%}
+
+
+
+{% block content %}
+
+<p> Your Subscription </p>
+<form action="" method="POST"> {% csrf_token %}
+    <button type="submit">Refresh</button>
+</form>
+
+<a href="{{ subscription.get_cancel_url }}"> Cancel Membership</a>
+
+<p>Plan name: {{ subscription.plan_name }}</p>
+
+<p>Status: {{ subscription.status }}</p> 
+
+<p>Start Date: {{ subscription.current_period_start }}</p>
+
+<p>End Date: {{ subscription.current_period_end }}</p>
+
+{% endblock content %}  
